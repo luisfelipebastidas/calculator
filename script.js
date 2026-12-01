@@ -16,7 +16,7 @@ function divide(a, b) {
 
 let firstNumber = null;
 let operator = null;
-let secondNumber = null;
+let nextNumber = null;
 
 function operate(a, symbol, b) {
   if (symbol === "+") {
@@ -30,10 +30,11 @@ function operate(a, symbol, b) {
   }
 }
 
-const buttons = document.querySelectorAll(".digit");
+const digitButtons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
+const operatorButtons = document.querySelectorAll(".operator");
 
-buttons.forEach((button) => {
+digitButtons.forEach((button) => {
   button.addEventListener("click", () => {
     if (firstNumber === null) {
       firstNumber = button.textContent;
@@ -41,5 +42,11 @@ buttons.forEach((button) => {
       firstNumber += button.textContent;
     }
     display.textContent = firstNumber;
+  });
+});
+
+operatorButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    operator = button.textContent;
   });
 });
