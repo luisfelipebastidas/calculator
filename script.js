@@ -46,7 +46,7 @@ digitButtons.forEach((button) => {
       display.textContent = firstNumber;
     } else {
       nextNumber = nextNumber === null ? digit : nextNumber + digit;
-      display.textContent = nextNumber;
+      display.textContent = `${firstNumber} ${operator} ${nextNumber}`;
     }
   });
 });
@@ -54,6 +54,9 @@ digitButtons.forEach((button) => {
 // Remember which operation the user wants to perform
 operatorButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    operator = button.textContent;
+    if (firstNumber !== null) {
+      operator = button.textContent;
+      display.textContent = `${firstNumber} ${operator}`;
+    }
   });
 });
