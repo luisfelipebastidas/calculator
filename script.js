@@ -36,15 +36,18 @@ const digitButtons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const operatorButtons = document.querySelectorAll(".operator");
 
-// Build and display the first number as digits are entered
+// Build and display the number being entered
 digitButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    if (firstNumber === null) {
-      firstNumber = button.textContent;
+    const digit = button.textContent;
+
+    if (operator === null) {
+      firstNumber = firstNumber === null ? digit : firstNumber + digit;
+      display.textContent = firstNumber;
     } else {
-      firstNumber += button.textContent;
+      nextNumber = nextNumber === null ? digit : nextNumber + digit;
+      display.textContent = nextNumber;
     }
-    display.textContent = firstNumber;
   });
 });
 
