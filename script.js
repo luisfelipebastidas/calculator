@@ -1,3 +1,5 @@
+"strict";
+
 function add(a, b) {
   return a + b;
 }
@@ -35,6 +37,7 @@ function operate(a, symbol, b) {
 const digitButtons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const operatorButtons = document.querySelectorAll(".operator");
+const equalsButton = document.querySelector(".equals");
 
 // Build and display the number being entered
 digitButtons.forEach((button) => {
@@ -59,4 +62,14 @@ operatorButtons.forEach((button) => {
       display.textContent = `${firstNumber} ${operator}`;
     }
   });
+});
+
+equalsButton.addEventListener("click", () => {
+  if (nextNumber === null) return;
+
+  display.textContent = operate(
+    Number(firstNumber),
+    operator,
+    Number(nextNumber),
+  );
 });
