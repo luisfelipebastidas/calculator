@@ -19,7 +19,7 @@ function divide(a, b) {
 // Values for the pending calculation
 let firstNumber = null;
 let operator = null;
-let nextNumber = null;
+let secondNumber = null;
 
 // Use the operator to choose which arithmetic function to call
 function operate(a, symbol, b) {
@@ -48,8 +48,8 @@ digitButtons.forEach((button) => {
       firstNumber = firstNumber === null ? digit : firstNumber + digit;
       display.textContent = firstNumber;
     } else {
-      nextNumber = nextNumber === null ? digit : nextNumber + digit;
-      display.textContent = `${firstNumber} ${operator} ${nextNumber}`;
+      secondNumber = secondNumber === null ? digit : secondNumber + digit;
+      display.textContent = `${firstNumber} ${operator} ${secondNumber}`;
     }
   });
 });
@@ -58,6 +58,14 @@ digitButtons.forEach((button) => {
 operatorButtons.forEach((button) => {
   button.addEventListener("click", () => {
     if (firstNumber !== null) {
+      if (secondNumber !== null) {
+        firstNumber = operate(
+          Number(firstNumber),
+          operator,
+          Number(secondNumber),
+        );
+        secondNumber = null;
+      }
       operator = button.textContent;
       display.textContent = `${firstNumber} ${operator}`;
     }
@@ -65,11 +73,11 @@ operatorButtons.forEach((button) => {
 });
 
 equalsButton.addEventListener("click", () => {
-  if (nextNumber === null) return;
+  if (secondNumber === null) return;
 
   display.textContent = operate(
     Number(firstNumber),
     operator,
-    Number(nextNumber),
+    Number(secondNumber),
   );
 });
