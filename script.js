@@ -67,7 +67,13 @@ operatorButtons.forEach((button) => {
         secondNumber = null;
       }
       operator = button.textContent;
-      display.textContent = `${firstNumber} ${operator}`;
+
+      let displayNumber = firstNumber;
+      if (typeof firstNumber === "number") {
+        displayNumber = Number(firstNumber.toFixed(2));
+      }
+
+      display.textContent = `${displayNumber} ${operator}`;
     }
   });
 });
@@ -75,9 +81,7 @@ operatorButtons.forEach((button) => {
 equalsButton.addEventListener("click", () => {
   if (secondNumber === null) return;
 
-  display.textContent = operate(
-    Number(firstNumber),
-    operator,
-    Number(secondNumber),
-  );
+  const result = operate(Number(firstNumber), operator, Number(secondNumber));
+
+  display.textContent = Number(result.toFixed(2));
 });
