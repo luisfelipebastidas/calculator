@@ -21,6 +21,14 @@ let firstNumber = null;
 let operator = null;
 let secondNumber = null;
 
+const divisionByZeroMessages = [
+  "Nice try, buddy. You can't divide by zero.",
+  "Dividing by zero? Bold of you.",
+  "Yeah, right. Try dividing by something other than zero.",
+  "Math called. Division by zero is still undefined.",
+  "Zero as the divisor? I'll pretend I didn't see that.",
+];
+
 // Use the operator to choose which arithmetic function to call
 function operate(a, symbol, b) {
   if (symbol === "+") {
@@ -49,6 +57,28 @@ const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector(".equals");
 const clearButton = document.querySelector(".clear");
 
+function resetCalculation() {
+  firstNumber = null;
+  operator = null;
+  secondNumber = null;
+}
+
+// Check for division by zero before evaluating a complete calculation.
+function calculateOperation() {
+  const numericSecondNumber = Number(secondNumber);
+
+  if (operator === "/" && numericSecondNumber === 0) {
+    const messageIndex = Math.floor(
+      Math.random() * divisionByZeroMessages.length,
+    );
+    resetCalculation();
+    display.textContent = divisionByZeroMessages[messageIndex];
+    return null;
+  }
+
+  return operate(Number(firstNumber), operator, numericSecondNumber);
+}
+
 // Build and display the number being entered
 digitButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -69,11 +99,10 @@ operatorButtons.forEach((button) => {
   button.addEventListener("click", () => {
     if (firstNumber !== null) {
       if (secondNumber !== null) {
-        firstNumber = operate(
-          Number(firstNumber),
-          operator,
-          Number(secondNumber),
-        );
+        const result = calculateOperation();
+        if (result === null) return;
+
+        firstNumber = result;
         secondNumber = null;
       }
       operator = button.textContent;
@@ -86,15 +115,14 @@ operatorButtons.forEach((button) => {
 equalsButton.addEventListener("click", () => {
   if (secondNumber === null) return;
 
-  const result = operate(Number(firstNumber), operator, Number(secondNumber));
+  const result = calculateOperation();
+  if (result === null) return;
 
   display.textContent = formatForDisplay(result);
 });
 
-//Reset calculator on clear
+// Reset calculator on clear
 clearButton.addEventListener("click", () => {
-  firstNumber = null;
-  operator = null;
-  secondNumber = null;
+  resetCalculation();
   display.textContent = 0;
 });
