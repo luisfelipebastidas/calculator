@@ -173,3 +173,25 @@ clearButton.addEventListener("click", () => {
   resetCalculation();
   display.textContent = 0;
 });
+
+const buttonsByKey = new Map([
+  ["Enter", equalsButton],
+  ["=", equalsButton],
+  ["Backspace", backspaceButton],
+  ["Escape", clearButton],
+]);
+
+for (const button of [...numberInputButtons, ...operatorButtons]) {
+  buttonsByKey.set(button.textContent, button);
+}
+
+// Use the same button actions for mouse and keyboard input.
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  const button = buttonsByKey.get(event.key);
+  if (!button) return;
+
+  event.preventDefault();
+  button.click();
+});
