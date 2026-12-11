@@ -20,7 +20,7 @@ function divide(a, b) {
 let firstNumber = null;
 let operator = null;
 let secondNumber = null;
-let justPressedEquals = false;
+let showingResult = false;
 
 const divisionByZeroMessages = [
   "Nice try, buddy. You can't divide by zero.",
@@ -52,18 +52,19 @@ function formatForDisplay(value) {
   return value;
 }
 
-const digitButtons = document.querySelectorAll(".digit");
+const numberInputButtons = document.querySelectorAll(".digit");
 const decimalButton = document.querySelector(".decimal");
 const display = document.querySelector(".display");
 const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector(".equals");
+const backspaceButton = document.querySelector(".backspace");
 const clearButton = document.querySelector(".clear");
 
 function resetCalculation() {
   firstNumber = null;
   operator = null;
   secondNumber = null;
-  justPressedEquals = false;
+  showingResult = false;
   decimalButton.disabled = false;
 }
 
@@ -83,34 +84,54 @@ function calculateOperation() {
   return operate(Number(firstNumber), operator, numericSecondNumber);
 }
 
+function getCurrentNumber() {
+  return operator === null ? firstNumber : secondNumber;
+}
+
+// Keep the display and decimal button in sync with the edited number.
+function updateCurrentNumber(numberText) {
+  const savedNumber = numberText === "" ? null : numberText;
+
+  if (operator === null) {
+    firstNumber = savedNumber;
+    display.textContent = firstNumber ?? "0";
+  } else {
+    secondNumber = savedNumber;
+    const expression = `${formatForDisplay(firstNumber)} ${operator}`;
+    display.textContent =
+      secondNumber === null ? expression : `${expression} ${secondNumber}`;
+  }
+
+  decimalButton.disabled = numberText.includes(".");
+}
+
 // Build and display the number being entered
-digitButtons.forEach((button) => {
+numberInputButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const input = button.textContent;
+    const buttonText = button.textContent;
 
     // A digit or decimal point after equals starts a new calculation.
-    if (justPressedEquals) {
+    if (showingResult) {
       resetCalculation();
     }
 
-    const enteringFirstNumber = operator === null;
-    const currentNumber = (enteringFirstNumber ? firstNumber : secondNumber) ?? "";
+    const currentNumber = getCurrentNumber() ?? "";
 
-    if (input === "." && currentNumber.includes(".")) return;
+    if (buttonText === "." && currentNumber.includes(".")) return;
 
     const updatedNumber =
-      currentNumber === "" && input === "." ? "0." : currentNumber + input;
+      currentNumber === "" && buttonText === "." ? "0." : currentNumber + buttonText;
 
-    if (enteringFirstNumber) {
-      firstNumber = updatedNumber;
-      display.textContent = firstNumber;
-    } else {
-      secondNumber = updatedNumber;
-      display.textContent = `${formatForDisplay(firstNumber)} ${operator} ${secondNumber}`;
-    }
-
-    decimalButton.disabled = updatedNumber.includes(".");
+    updateCurrentNumber(updatedNumber);
   });
+});
+
+// Remove the last character from the number being entered.
+backspaceButton.addEventListener("click", () => {
+  const currentNumber = getCurrentNumber();
+  if (showingResult || currentNumber === null) return;
+
+  updateCurrentNumber(currentNumber.slice(0, -1));
 });
 
 // Remember which operation the user wants to perform
@@ -125,7 +146,7 @@ operatorButtons.forEach((button) => {
         secondNumber = null;
       }
       operator = button.textContent;
-      justPressedEquals = false;
+      showingResult = false;
       decimalButton.disabled = false;
       display.textContent = `${formatForDisplay(firstNumber)} ${operator}`;
     }
@@ -142,7 +163,7 @@ equalsButton.addEventListener("click", () => {
   firstNumber = result;
   operator = null;
   secondNumber = null;
-  justPressedEquals = true;
+  showingResult = true;
   decimalButton.disabled = false;
   display.textContent = formatForDisplay(result);
 });
