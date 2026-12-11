@@ -34,6 +34,15 @@ function operate(a, symbol, b) {
   }
 }
 
+// Round for display while keeping full precision for calculations.
+function formatForDisplay(value) {
+  if (typeof value === "number") {
+    return Number(value.toFixed(2));
+  }
+
+  return value;
+}
+
 const digitButtons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const operatorButtons = document.querySelectorAll(".operator");
@@ -49,7 +58,7 @@ digitButtons.forEach((button) => {
       display.textContent = firstNumber;
     } else {
       secondNumber = secondNumber === null ? digit : secondNumber + digit;
-      display.textContent = `${firstNumber} ${operator} ${secondNumber}`;
+      display.textContent = `${formatForDisplay(firstNumber)} ${operator} ${secondNumber}`;
     }
   });
 });
@@ -67,21 +76,16 @@ operatorButtons.forEach((button) => {
         secondNumber = null;
       }
       operator = button.textContent;
-
-      let displayNumber = firstNumber;
-      if (typeof firstNumber === "number") {
-        displayNumber = Number(firstNumber.toFixed(2));
-      }
-
-      display.textContent = `${displayNumber} ${operator}`;
+      display.textContent = `${formatForDisplay(firstNumber)} ${operator}`;
     }
   });
 });
 
+// Show the result only after the user enters a complete calculation.
 equalsButton.addEventListener("click", () => {
   if (secondNumber === null) return;
 
   const result = operate(Number(firstNumber), operator, Number(secondNumber));
 
-  display.textContent = Number(result.toFixed(2));
+  display.textContent = formatForDisplay(result);
 });
