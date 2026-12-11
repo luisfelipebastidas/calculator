@@ -47,6 +47,7 @@ const digitButtons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector(".equals");
+const clearButton = document.querySelector(".clear");
 
 // Build and display the number being entered
 digitButtons.forEach((button) => {
@@ -88,4 +89,12 @@ equalsButton.addEventListener("click", () => {
   const result = operate(Number(firstNumber), operator, Number(secondNumber));
 
   display.textContent = formatForDisplay(result);
+});
+
+//Reset calculator on clear
+clearButton.addEventListener("click", () => {
+  firstNumber = null;
+  operator = null;
+  secondNumber = null;
+  display.textContent = 0;
 });
