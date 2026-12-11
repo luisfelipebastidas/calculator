@@ -20,6 +20,7 @@ function divide(a, b) {
 let firstNumber = null;
 let operator = null;
 let secondNumber = null;
+let justPressedEquals = false;
 
 const divisionByZeroMessages = [
   "Nice try, buddy. You can't divide by zero.",
@@ -61,6 +62,7 @@ function resetCalculation() {
   firstNumber = null;
   operator = null;
   secondNumber = null;
+  justPressedEquals = false;
 }
 
 // Check for division by zero before evaluating a complete calculation.
@@ -84,6 +86,11 @@ digitButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const digit = button.textContent;
 
+    // A digit after equals starts a new calculation.
+    if (justPressedEquals) {
+      resetCalculation();
+    }
+
     if (operator === null) {
       firstNumber = firstNumber === null ? digit : firstNumber + digit;
       display.textContent = firstNumber;
@@ -106,6 +113,7 @@ operatorButtons.forEach((button) => {
         secondNumber = null;
       }
       operator = button.textContent;
+      justPressedEquals = false;
       display.textContent = `${formatForDisplay(firstNumber)} ${operator}`;
     }
   });
@@ -118,6 +126,10 @@ equalsButton.addEventListener("click", () => {
   const result = calculateOperation();
   if (result === null) return;
 
+  firstNumber = result;
+  operator = null;
+  secondNumber = null;
+  justPressedEquals = true;
   display.textContent = formatForDisplay(result);
 });
 
