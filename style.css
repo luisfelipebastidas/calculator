@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  place-items: center;
+  background: #e7effa;
+  font-family: system-ui, sans-serif;
+}
+
+.calculator {
+  width: min(100%, 360px);
+  padding: 16px;
+  border: 1px solid #3a5275;
+  border-radius: 22px;
+  background: #182943;
+  color: #f2f7ff;
+  box-shadow: 0 16px 36px #152e5730;
+}
+
+.display {
+  display: grid;
+  min-height: 84px;
+  align-content: center;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid #3a5275;
+  border-radius: 12px;
+  background: #0e1c33;
+  font-family: ui-monospace, monospace;
+  font-size: clamp(1.25rem, 6vw, 2rem);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad button {
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #2b4365;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.keypad .clear,
+.keypad .backspace {
+  background: #405b80;
+}
+
+.keypad .clear {
+  font-size: 0.9rem;
+}
+
+.keypad .operator {
+  background: #ccdef6;
+  color: #182943;
+}
+
+.keypad .equals {
+  grid-row: span 2;
+  background: #85c9ff;
+  color: #182943;
+}
+
+.keypad .zero {
+  grid-column: span 2;
+}
+
+.keypad button:enabled:hover {
+  filter: brightness(1.12);
+}
+
+.keypad button:focus-visible {
+  outline: 2px solid #85c9ff;
+  outline-offset: 2px;
+}
+
+.keypad button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
