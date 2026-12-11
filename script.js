@@ -53,6 +53,7 @@ function formatForDisplay(value) {
 }
 
 const digitButtons = document.querySelectorAll(".digit");
+const decimalButton = document.querySelector(".decimal");
 const display = document.querySelector(".display");
 const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector(".equals");
@@ -63,6 +64,7 @@ function resetCalculation() {
   operator = null;
   secondNumber = null;
   justPressedEquals = false;
+  decimalButton.disabled = false;
 }
 
 // Check for division by zero before evaluating a complete calculation.
@@ -84,20 +86,30 @@ function calculateOperation() {
 // Build and display the number being entered
 digitButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const digit = button.textContent;
+    const input = button.textContent;
 
-    // A digit after equals starts a new calculation.
+    // A digit or decimal point after equals starts a new calculation.
     if (justPressedEquals) {
       resetCalculation();
     }
 
-    if (operator === null) {
-      firstNumber = firstNumber === null ? digit : firstNumber + digit;
+    const enteringFirstNumber = operator === null;
+    const currentNumber = (enteringFirstNumber ? firstNumber : secondNumber) ?? "";
+
+    if (input === "." && currentNumber.includes(".")) return;
+
+    const updatedNumber =
+      currentNumber === "" && input === "." ? "0." : currentNumber + input;
+
+    if (enteringFirstNumber) {
+      firstNumber = updatedNumber;
       display.textContent = firstNumber;
     } else {
-      secondNumber = secondNumber === null ? digit : secondNumber + digit;
+      secondNumber = updatedNumber;
       display.textContent = `${formatForDisplay(firstNumber)} ${operator} ${secondNumber}`;
     }
+
+    decimalButton.disabled = updatedNumber.includes(".");
   });
 });
 
@@ -114,6 +126,7 @@ operatorButtons.forEach((button) => {
       }
       operator = button.textContent;
       justPressedEquals = false;
+      decimalButton.disabled = false;
       display.textContent = `${formatForDisplay(firstNumber)} ${operator}`;
     }
   });
@@ -130,6 +143,7 @@ equalsButton.addEventListener("click", () => {
   operator = null;
   secondNumber = null;
   justPressedEquals = true;
+  decimalButton.disabled = false;
   display.textContent = formatForDisplay(result);
 });
 
